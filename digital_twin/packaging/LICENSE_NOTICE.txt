@@ -1,0 +1,23 @@
+TwinForge 1.0.0
+Robotics Digital Twin Studio, by Aniket Kumar
+(c) 2026 Aniket Kumar
+
+TwinForge is a simulation platform: design, simulate and validate robots before you
+build them. The Hexapod H1 project is a digital twin of the physically built 18-servo
+hexapod; the Mk2 payload is a virtual prototype. All worlds are simulated test
+environments, and thermal / power figures are model estimates, not measurements.
+
+This program bundles third-party open-source components, each under its own licence:
+
+  MuJoCo 4.0.1 / mujoco-studio (incl. Filament renderer)   Apache License 2.0 (Google DeepMind)
+  Python 3.11                                               PSF License
+  NumPy, SciPy, Matplotlib, Pillow, contourpy, kiwisolver   BSD / PSF-style / HPND licences
+  pygame-ce 2.5 (SDL 2)                                     LGPL 2.1 (SDL: zlib licence)
+  customtkinter, darkdetect                                 MIT
+  imageio, imageio-ffmpeg                                   BSD-2-Clause; the bundled FFmpeg binary is LGPL/GPL
+  glfw (pyGLFW + GLFW)                                      MIT / zlib
+  fontTools-instanced Atkinson Hyperlegible fonts           SIL Open Font License 1.1
+  Tcl/Tk                                                    Tcl/Tk licence (BSD-style)
+
+All sounds, textures, skies and meshes in the app were generated procedurally
+for this project (see _internal/hexapod_twin/app/assets/sounds/CREDITS.txt).

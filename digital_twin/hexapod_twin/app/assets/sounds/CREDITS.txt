@@ -1,0 +1,18 @@
+TwinForge - sound credits
+============================
+
+All sounds in this folder are ORIGINAL and PROCEDURALLY SYNTHESISED by
+scripts/build_sounds.py (recipes in hexapod_twin/audio/recipes.py) with numpy
+and scipy: filtered noise, granular impulses, modal resonators, FM chirps,
+additive pads and circular-convolution reverb. No recorded samples and no
+third-party sound packs are used, so there is nothing to attribute.
+
+The mode/arm chirps imitate the piezo buzzer of the physical hexapod's own remote
+(firmware/RemoteController/RemoteController.ino: beep(200, 3000) AUTO,
+beep(60, 2000) MANUAL, beep(150, 3200/1500) ARM/DISARM), softened.
+
+Licence: these generated WAVs are part of the TwinForge project and may be
+reused freely (treat them as CC0).
+
+Bank version 2.1.0, 168 files, 44.1 kHz 16-bit PCM.
+Regenerate:  .venv\Scripts\python.exe scripts\build_sounds.py

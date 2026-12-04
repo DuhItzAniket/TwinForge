@@ -1,0 +1,211 @@
+{
+  "name": "Hexapod H1 (as built)",
+  "num_legs": 6,
+  "dof_per_leg": 3,
+  "layout": "measured",
+  "leg_mounts": [
+    {
+      "name": "LF",
+      "x_mm": 100.94,
+      "y_mm": 57.112,
+      "angle_deg": 45.0
+    },
+    {
+      "name": "LM",
+      "x_mm": 0.0,
+      "y_mm": 105.722,
+      "angle_deg": 90.0
+    },
+    {
+      "name": "LR",
+      "x_mm": -100.94,
+      "y_mm": 57.112,
+      "angle_deg": 135.0
+    },
+    {
+      "name": "RF",
+      "x_mm": 100.94,
+      "y_mm": -57.112,
+      "angle_deg": -45.0
+    },
+    {
+      "name": "RM",
+      "x_mm": 0.0,
+      "y_mm": -105.722,
+      "angle_deg": -90.0
+    },
+    {
+      "name": "RR",
+      "x_mm": -100.94,
+      "y_mm": -57.112,
+      "angle_deg": -135.0
+    }
+  ],
+  "body_length_mm": 240.0,
+  "body_width_mm": 220.0,
+  "corner_splay_deg": 45.0,
+  "body_thickness_mm": 46.0,
+  "coxa_mm": 56.752,
+  "femur_mm": 87.632,
+  "tibia_mm": 163.691,
+  "total_mass_kg": 2.75,
+  "link_mass_g": {
+    "coxa": 75.0,
+    "femur": 85.0,
+    "tibia": 45.0
+  },
+  "joint_limits_deg": {
+    "coxa": [
+      -50.0,
+      50.0
+    ],
+    "femur": [
+      -60.0,
+      85.0
+    ],
+    "tibia": [
+      -80.0,
+      50.0
+    ]
+  },
+  "servo": {
+    "model": "MG995",
+    "supply_v": 6.0,
+    "stall_torque_kgcm_4v8": 9.4,
+    "stall_torque_kgcm_6v": 11.0,
+    "speed_s60_4v8": 0.17,
+    "speed_s60_6v": 0.13,
+    "stall_current_a": 2.5,
+    "idle_current_a": 0.12,
+    "mass_g": 55.0,
+    "us_per_deg": 10.5,
+    "stall_error_deg": 7.0,
+    "armature_kgm2": 0.0025,
+    "damping_nms": 0.0,
+    "frictionloss_nm": 0.02,
+    "dims_mm": [
+      40.7,
+      19.7,
+      42.9
+    ]
+  },
+  "power": {
+    "cells": 3,
+    "capacity_mah": 2200.0,
+    "internal_resistance_ohm": 0.035,
+    "buck_efficiency": 0.9,
+    "buck_limit_a": 15.0,
+    "logic_v": 7.5,
+    "logic_current_a": 0.25,
+    "cutoff_v_per_cell": 3.5,
+    "low_batt_s": 3.0,
+    "present_v": 7.0,
+    "initial_soc": 0.95
+  },
+  "stance": {
+    "reach_mm": 60.0,
+    "height_mm": 110.0,
+    "sit_reach_mm": 130.0,
+    "sit_height_mm": 60.0,
+    "height_min_mm": 90.0,
+    "height_max_mm": 130.0,
+    "pose_time_s": 2.0
+  },
+  "gait": {
+    "type": "tripod",
+    "period_s": 1.2,
+    "step_height_mm": 35.0,
+    "max_stride_mm": 50.0,
+    "cmd_smooth_s": 0.3,
+    "wz_max_dps": 20.0,
+    "lift_fade_s": 0.25
+  },
+  "pid_heading": {
+    "kp": 1.2,
+    "ki": 0.15,
+    "kd": 0.05,
+    "i_max": 8.0
+  },
+  "leveling": {
+    "enabled": false,
+    "kp": 0.0,
+    "ki": 1.5,
+    "kd": 0.0,
+    "max_deg": 10.0
+  },
+  "imu": {
+    "comp_alpha": 0.98,
+    "gyro_noise_dps": 0.05,
+    "gyro_bias_dps": 0.5,
+    "accel_noise_g": 0.004,
+    "yaw_deadband_dps": 0.3,
+    "calib_s": 1.5,
+    "gyro_lsb_per_dps": 65.5,
+    "accel_lsb_per_g": 16384.0
+  },
+  "ir": {
+    "sensors": [
+      {
+        "name": "IR_L",
+        "x_mm": 118.0,
+        "y_mm": 32.0,
+        "z_mm": -8.0,
+        "yaw_deg": 18.0,
+        "range_mm": 200.0
+      },
+      {
+        "name": "IR_R",
+        "x_mm": 118.0,
+        "y_mm": -32.0,
+        "z_mm": -8.0,
+        "yaw_deg": -18.0,
+        "range_mm": 200.0
+      }
+    ],
+    "debounce": 3,
+    "cone_deg": 12.0,
+    "cone_rays": 3
+  },
+  "autonomy": {
+    "speed_mm_s": 60.0,
+    "turn_angle_deg": 60.0,
+    "backup_turn_deg": 90.0,
+    "backup_s": 1.5,
+    "backup_speed_frac": 0.6,
+    "turn_tol_deg": 5.0,
+    "settle_s": 0.3,
+    "timeout_s": 8.0
+  },
+  "imperfection": {
+    "enabled": true,
+    "servo_offset_std_deg": 1.5,
+    "stride_asymmetry": 0.12,
+    "servo_gain_std": 0.02,
+    "seed": 7
+  },
+  "safety": {
+    "radio_timeout_s": 0.5,
+    "link_sit_s": 5.0,
+    "stagger_s": 0.06,
+    "replicate_powerup_dt": true
+  },
+  "sim": {
+    "foot_radius_mm": 11.0,
+    "foot_friction": 1.1,
+    "floor_friction": 1.0,
+    "contact_solref": [
+      0.015,
+      1.0
+    ],
+    "contact_solimp": [
+      0.9,
+      0.95,
+      0.002
+    ],
+    "settle_s": 0.4,
+    "gyro_average": true,
+    "imu_sample_jitter": false
+  },
+  "control_hz": 50.0,
+  "physics_dt": 0.002
+}

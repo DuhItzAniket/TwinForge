@@ -1,0 +1,12 @@
+# TwinForge - runtime dependencies (Python 3.11, Windows 10/11)
+# Exact versions used for the 1.0.0 release are in requirements.lock.txt
+mujoco==4.0.1
+mujoco-studio==4.0.1        # Filament PBR renderer
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.9
+pillow>=10.0
+customtkinter>=5.2
+pygame-ce>=2.5
+imageio>=2.34
+imageio-ffmpeg>=0.5
