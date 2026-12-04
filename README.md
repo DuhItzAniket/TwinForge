@@ -166,18 +166,18 @@ painted skies and its own ambience:
 
 ```mermaid
 flowchart TB
-    CFG["<b>Robot definition</b><br/>legs · links · servos · gait · PID (JSON)"]
-    HW["<b>Hardware profile</b><br/>actuators · battery · regulators · sensors"]
-    W["<b>Worlds</b><br/>terrain · obstacles · lighting · sound"]
-    MB["<b>Model builder</b><br/>config + world → MuJoCo model"]
-    MJ["<b>MuJoCo 4 physics</b><br/>2 ms step · contacts · torque-limited servos"]
-    FW["<b>Firmware port · 50 Hz</b><br/>IK · tripod gait · heading PID · IR state machine"]
-    SYS["<b>Systems</b><br/>actuators · power tree · 44-node thermal"]
-    SEN["<b>Sensors</b><br/>16 types + drop-in plugins"]
-    APP["<b>TwinForge app</b><br/>Filament renderer · HUD · gamepad · sound"]
-    STU["<b>TwinForge Studio</b><br/>configure · validate · export Config.h"]
-    LAB["<b>Sensor Lab</b><br/>ground-station dashboard"]
-    RES["<b>Results</b><br/>figures · metrics · tests"]
+    CFG["Robot definition<br/>legs · links · servos · gait · PID (JSON)"]
+    HW["Hardware profile<br/>actuators · battery · regulators · sensors"]
+    W["Worlds<br/>terrain · obstacles · lighting · sound"]
+    MB["Model builder<br/>config + world → MuJoCo model"]
+    MJ["MuJoCo 4 physics<br/>2 ms step · contacts · torque-limited servos"]
+    FW["Firmware port · 50 Hz<br/>IK · tripod gait · heading PID · IR state machine"]
+    SYS["Systems<br/>actuators · power tree · 44-node thermal"]
+    SEN["Sensors<br/>16 types + drop-in plugins"]
+    APP["TwinForge app<br/>Filament renderer · HUD · gamepad · sound"]
+    STU["TwinForge Studio<br/>configure · validate · export Config.h"]
+    LAB["Sensor Lab<br/>ground-station dashboard"]
+    RES["Results<br/>figures · metrics · tests"]
 
     STU --> CFG & HW
     CFG --> MB
