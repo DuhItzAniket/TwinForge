@@ -164,45 +164,18 @@ painted skies and its own ambience:
 
 ## 🏗️ Architecture
 
-```mermaid
-flowchart TB
-    CFG["Robot definition<br/>legs · links · servos · gait · PID (JSON)"]
-    HW["Hardware profile<br/>actuators · battery · regulators · sensors"]
-    W["Worlds<br/>terrain · obstacles · lighting · sound"]
-    MB["Model builder<br/>config + world → MuJoCo model"]
-    MJ["MuJoCo 4 physics<br/>2 ms step · contacts · torque-limited servos"]
-    FW["Firmware port · 50 Hz<br/>IK · tripod gait · heading PID · IR state machine"]
-    SYS["Systems<br/>actuators · power tree · 44-node thermal"]
-    SEN["Sensors<br/>16 types + drop-in plugins"]
-    APP["TwinForge app<br/>Filament renderer · HUD · gamepad · sound"]
-    STU["TwinForge Studio<br/>configure · validate · export Config.h"]
-    LAB["Sensor Lab<br/>ground-station dashboard"]
-    RES["Results<br/>figures · metrics · tests"]
-
-    STU --> CFG & HW
-    CFG --> MB
-    W --> MB
-    MB --> MJ
-    FW -- "joint targets" --> MJ
-    MJ -- "IMU · IR · contacts" --> FW
-    HW --> SYS & SEN
-    MJ --> SYS & SEN
-    SYS --> APP
-    SEN --> APP & LAB
-    MJ --> APP & RES
-
-    classDef core fill:#232F3A,stroke:#D4A64A,color:#ffffff
-    classDef ui fill:#D4A64A,stroke:#232F3A,color:#1b1b1b
-    class MJ,FW,SYS,SEN,MB core
-    class APP,STU,LAB,RES ui
-```
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/diagrams/platform_layers.png" alt="TwinForge platform layers"/><br/><sub><b>Platform layers:</b> a robot is a definition file, and every layer above it is robot-agnostic.</sub></td>
+<td width="50%" align="center"><img src="docs/diagrams/twinforge_architecture.png" alt="TwinForge app architecture"/><br/><sub><b>Runtime:</b> MuJoCo physics and the firmware port exchange sensors and joint targets at 50 Hz.</sub></td>
+</tr>
+</table>
 
 <details>
-<summary><b>More diagrams:</b> platform layers, control loop, state machine, gait, kinematics, electronics</summary>
+<summary><b>More diagrams:</b> control loop, state machines, gait, kinematics, electronics, gamepad</summary>
 
 | | |
 |:-:|:-:|
-| <img src="docs/diagrams/platform_layers.png" width="420"/><br/>Platform layers | <img src="docs/diagrams/twinforge_architecture.png" width="420"/><br/>App and simulation architecture |
 | <img src="docs/diagrams/control_loop.png" width="420"/><br/>50 Hz control loop | <img src="docs/diagrams/state_machine.png" width="420"/><br/>Autonomous and safety state machines |
 | <img src="docs/diagrams/gait_tripod.png" width="420"/><br/>Tripod gait | <img src="docs/diagrams/leg_kinematics.png" width="420"/><br/>Leg kinematics |
 | <img src="docs/diagrams/system_architecture.png" width="420"/><br/>Robot electronics | <img src="docs/diagrams/power_distribution.png" width="420"/><br/>Power distribution |
