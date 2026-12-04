@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use TwinForge in your work, please cite it as below."
+title: "TwinForge: Robotics Digital Twin Studio"
+abstract: "A physics-based digital twin studio for legged robots, built on MuJoCo 4. It runs firmware-faithful control logic, simulates actuators, power electronics, whole-robot heating and an extensible sensor suite, and validates hardware choices before a robot is built."
+type: software
+authors:
+  - given-names: Aniket
+    family-names: Kumar
+repository-code: "https://github.com/DuhItzAniket/TwinForge"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-04
+keywords:
+  - robotics
+  - digital twin
+  - hexapod
+  - legged robots
+  - MuJoCo
+  - simulation
+  - PID control
+  - embedded systems

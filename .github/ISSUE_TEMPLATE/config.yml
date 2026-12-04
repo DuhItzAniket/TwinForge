@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Walkthrough
+    url: https://github.com/DuhItzAniket/TwinForge/blob/main/docs/WALKTHROUGH.md
+    about: A guided tour of TwinForge's features.

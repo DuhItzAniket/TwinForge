@@ -1,0 +1,57 @@
+name: Bug report
+description: Something in TwinForge doesn't work as expected
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report a bug. Please fill in as much as you can.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open TwinForge
+        2. Select Meadow, Manual
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Simulator app / HUD
+        - Worlds / rendering
+        - Gamepad / input
+        - Sound
+        - Studio (configurator)
+        - Sensors / Sensor Lab
+        - Actuators / power / thermal
+        - Firmware (Arduino)
+        - Installer / packaging
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TwinForge version
+      placeholder: "1.0.0 (installer) or commit hash"
+  - type: input
+    id: system
+    attributes:
+      label: Windows version and GPU
+      placeholder: "Windows 11 23H2, NVIDIA RTX 4050"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      description: The relevant part of %LOCALAPPDATA%\TwinForge\logs\hexapod_twin.log
+      render: text
