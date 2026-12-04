@@ -165,37 +165,36 @@ painted skies and its own ambience:
 ## 🏗️ Architecture
 
 ```mermaid
-flowchart LR
-    subgraph Define["Define"]
-        CFG["Robot JSON<br/>legs · links · servos · gait · PID"]
-        HW["Hardware profile<br/>actuators · battery · regulators · sensors"]
-    end
-    subgraph Build["Build"]
-        MB["Model builder<br/>config + world → MJCF"]
-        W["Worlds<br/>terrain · obstacles · lighting"]
-    end
-    subgraph Run["Simulate (50 Hz control · 2 ms physics)"]
-        MJ["MuJoCo 4 physics"]
-        FW["Firmware port<br/>IK · gait · PID · IR state machine"]
-        SYS["Systems<br/>actuators · power · 44-node thermal"]
-        SEN["Sensors<br/>16 types + plugins"]
-    end
-    subgraph Use["Use"]
-        APP["TwinForge app<br/>Filament renderer · HUD · gamepad · sound"]
-        STU["Studio<br/>configure · validate · export Config.h"]
-        LAB["Sensor Lab"]
-        RES["Results & figures"]
-    end
+flowchart TB
+    CFG["<b>Robot definition</b><br/>legs · links · servos · gait · PID (JSON)"]
+    HW["<b>Hardware profile</b><br/>actuators · battery · regulators · sensors"]
+    W["<b>Worlds</b><br/>terrain · obstacles · lighting · sound"]
+    MB["<b>Model builder</b><br/>config + world → MuJoCo model"]
+    MJ["<b>MuJoCo 4 physics</b><br/>2 ms step · contacts · torque-limited servos"]
+    FW["<b>Firmware port · 50 Hz</b><br/>IK · tripod gait · heading PID · IR state machine"]
+    SYS["<b>Systems</b><br/>actuators · power tree · 44-node thermal"]
+    SEN["<b>Sensors</b><br/>16 types + drop-in plugins"]
+    APP["<b>TwinForge app</b><br/>Filament renderer · HUD · gamepad · sound"]
+    STU["<b>TwinForge Studio</b><br/>configure · validate · export Config.h"]
+    LAB["<b>Sensor Lab</b><br/>ground-station dashboard"]
+    RES["<b>Results</b><br/>figures · metrics · tests"]
+
+    STU --> CFG & HW
     CFG --> MB
-    HW --> SYS & SEN
-    W --> MB --> MJ
+    W --> MB
+    MB --> MJ
     FW -- "joint targets" --> MJ
     MJ -- "IMU · IR · contacts" --> FW
+    HW --> SYS & SEN
     MJ --> SYS & SEN
-    MJ --> APP & LAB & RES
     SYS --> APP
-    SEN --> LAB & APP
-    STU --> CFG & HW
+    SEN --> APP & LAB
+    MJ --> APP & RES
+
+    classDef core fill:#232F3A,stroke:#D4A64A,color:#ffffff
+    classDef ui fill:#D4A64A,stroke:#232F3A,color:#1b1b1b
+    class MJ,FW,SYS,SEN,MB core
+    class APP,STU,LAB,RES ui
 ```
 
 <details>
